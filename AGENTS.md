@@ -48,6 +48,14 @@
 
 ## Changelog
 
+### 0.9.4 — 2026-12-29
+- Betriebswissen: erster VHF-Empfangsnachweis — ZL2WHO/B (144,271 MHz,
+  Manawatu-Beacon Wharite) mit CW-Ident `DE ZL2WHO/B` mehrfach dekodiert;
+  Beacon-Zyklus = Ident-Bursts + Traeger-Pausen (Analysefenster >60 s waehlen).
+  Digirig-Revision physisch bestaetigt: rev. 1.9 mit USB-C (nicht per Software
+  auslesbar — generischer CM108B, vid:pid 0d8c:0012).
+- Betroffen: AGENTS.md.
+
 ### 0.9.3 — 2026-12-29
 - APRS-RX integriert: kompletter 1200-Baud-AFSK/AX.25-Decoder in stdlib+numpy
   (`cw_decoder/aprs.py`) — FM-Diskriminator (Verzoegerungs-Produkt), IIR-TP,
@@ -404,6 +412,12 @@
 - 23.12. 20m mittags (FT8, decode_ft8): A33AA Tonga, VK4JBY/VK2NRO/VK4KTW Australien.
 - 23.12. 40m abends: ZL2AUA (25–27 dB), ZL2MY, ZL3AA im QSO mit SM4MTI (Schweden, Grayline);
   SM4MTI selbst mit 28,5 dB. Grayline-Fenster ZL-Abend/EU-Morgen ca. 30–60 min.
+- 29.12. 2m: **ZL2WHO/B auf 144,271 MHz** (Manawatu-Beacon, Wharite) — CW-Ident
+  `DE ZL2WHO/B` mehrfach dekodiert; erster VHF-Nachweis der gesamten Kette.
+  Beacon-Zyklus = CW-Ident-Bursts + Dauertraeger-/Pausenphasen (bei Analyse
+  Fenster >60 s nehmen, sonst faengt man nur eine Pause!). Haus-Referenzsignal
+  auf 2 m. Digirig-Hardware bestaetigt: **rev. 1.9 (USB-C)** — softwareseitig
+  nicht auslesbar (generischer CM108B, vid:pid 0d8c:0012, keine Seriennummer).
 
 ### Werkzeuge/Workflows
 - Aufnahme: `pw-record --target <quelle> --raw --format s16 --rate 48000 --channels 1 - |
