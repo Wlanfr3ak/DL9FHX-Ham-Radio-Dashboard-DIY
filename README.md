@@ -130,6 +130,10 @@ Das FT8-Pane dekodiert automatisch jeden vollständigen 15-s-Slot des NF-Bandes 
 - Lesbares Log je Session: `decoded/ft8-log-YYYY-MM-DD_HH-MM-SS.txt`; maschinenlesbar stehen die Treffer zusätzlich als `ft8`-Ereignisse im JSONL-Protokoll.
 - Abschalten: `--no-ft8` bzw. `CW_FT8=off ./cw-live`.
 
+### APRS-RX (seit 0.9.3)
+
+Ein kompletter 1200-Baud-AFSK/AX.25-Decoder (reine stdlib+numpy, `cw_decoder/aprs.py`) laeuft im Hintergrund mit: Steht das Geraet auf dem APRS-Kanal (**ZL: 144,640 MHz FM-N**), werden empfangene APRS-Pakete — Positionen, Statusmeldungen, Messages, Digipeater-Pfade — als `aprs`-Events ins JSONL-Protokoll geschrieben. Kein externes Tool (kein direwolf o.ae.) noetig; Positionspakete liefern lat/lon gleich mit. Selbsttest ohne Funkgeraet: `python3 -m cw_decoder.aprs`. Abschalten: `--no-aprs` bzw. `CW_APRS=off`.
+
 ### Lokale Web-Ansicht (seit 0.4.0)
 
 ```bash

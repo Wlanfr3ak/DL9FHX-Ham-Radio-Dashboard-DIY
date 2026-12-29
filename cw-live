@@ -41,6 +41,9 @@ fi
 if [[ "${CW_FT8-on}" == "off" ]]; then
   args+=(--no-ft8)
 fi
+if [[ "${CW_APRS-on}" == "off" ]]; then
+  args+=(--no-aprs)
+fi
 if [[ -n "${CW_QTH_LAT-}" && -n "${CW_QTH_LON-}" ]]; then
   args+=(--qth-lat "${CW_QTH_LAT}" --qth-lon "${CW_QTH_LON}")
 fi

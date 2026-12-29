@@ -66,6 +66,7 @@ class PipelineConfig:
     scan_rate: int = 8000
     scan_max_channels: int = 6
     ft8: bool = True
+    aprs: bool = True
     qth_lat: float | None = None
     qth_lon: float | None = None
 
@@ -223,6 +224,7 @@ class CWPipeline:
             self._start_writer_threads()
             self._start_bandscan()
             self._start_ft8()
+            self._start_aprs()
             bat_thread = threading.Thread(target=self._battery_loop, name="battery", daemon=True)
             bat_thread.start()
             self.threads.append(bat_thread)
@@ -642,6 +644,57 @@ class CWPipeline:
             return
         self.ft8.start()
         self.threads.append(self.ft8.thread)
+
+    def _start_aprs(self) -> None:
+        if not self.config.aprs:
+            return
+        try:
+            from .aprs import APRSDecoder
+            self._aprs = APRSDecoder()
+        except Exception as exc:
+            self._aprs = None
+            self.emit("warning", message=f"APRS deaktiviert: {exc}")
+            return
+        self._aprs_pos = self.ring_samples_written
+        self.aprs_thread = threading.Thread(target=self._aprs_loop, name="aprs", daemon=True)
+        self.aprs_thread.start()
+        self.threads.append(self.aprs_thread)
+
+    def _aprs_loop(self) -> None:
+        """Speist neuen Ringpuffer-Inhalt kontinuierlich in den AFSK-Demod;
+        dekodierte AX.25/APRS-Frames gehen als `aprs`-Events ins JSONL.
+        Laueft leise mit — findet nur was, wenn das Geraet auf dem
+        APRS-Kanal steht (ZL: 144.640 MHz FM)."""
+        while not self.stop_event.wait(0.2):
+            total = self.ring_samples_written
+            if total <= self._aprs_pos:
+                continue
+            count = min(total - self._aprs_pos, int(self.config.rate * 0.5))
+            start = total - count
+            if start > self._aprs_pos:          # pufferueberlauf -> anschluss nehmen
+                self._aprs_pos = start
+            samples = self.ring_slice(self._aprs_pos, count)
+            if samples is None:
+                self._aprs_pos = total
+                continue
+            self._aprs_pos += count
+            try:
+                events = self._aprs.feed(samples)
+            except Exception as exc:
+                self.emit("warning", message=f"APRS-Dekodierung fehlgeschlagen: {exc}")
+                continue
+            for ev in events:
+                event = {
+                    "kind": "aprs",
+                    "wall_time": datetime.now().astimezone().isoformat(timespec="milliseconds"),
+                    **ev,
+                }
+                try:
+                    if self.events_file is not None:
+                        self.events_file.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
+                except OSError:
+                    pass
+                self.emit("aprs", event=event)
 
     def ring_slice(self, start_sample: int, count: int) -> np.ndarray | None:
         """Absoluter Schnitt aus dem Ringpuffer (fuer wanduhrgenaue FT8-Slots)."""

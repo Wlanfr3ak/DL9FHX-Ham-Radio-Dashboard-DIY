@@ -48,6 +48,22 @@
 
 ## Changelog
 
+### 0.9.3 — 2026-12-29
+- APRS-RX integriert: kompletter 1200-Baud-AFSK/AX.25-Decoder in stdlib+numpy
+  (`cw_decoder/aprs.py`) — FM-Diskriminator (Verzoegerungs-Produkt), IIR-TP,
+  digitale-PLL-Bitslicer, NRZI, HDLC-Framesync (0x7E/De-Stuffing/FCS X.25),
+  AX.25-Adresspfad, APRS-Parser (Position unkomprimiert, Status, Message,
+  Object, Mic-E/Telemetry als Roh-Typen). Dekodierte Pakete landen als
+  `aprs`-Events im JSONL-Protokoll (src/dst/via/type/lat/lon/text).
+- Neuer Pipeline-Thread `_aprs_loop` speist den Ringpuffer kontinuierlich in
+  den Demod — laeuft stumm mit, findet nur was wenn das Geraet auf dem
+  APRS-Kanal steht (ZL: 144.640 MHz FM-N). Abschaltbar per `--no-aprs` bzw.
+  `CW_APRS=off`.
+- Selbsttest: `python3 -m cw_decoder.aprs` synthetisiert+dekodiert 4 Frames;
+  getestete Schwelle ~10 dB SNR (5/5 @ 15 dB, 4/5 @ 10 dB).
+- Betroffen: cw_decoder/aprs.py (neu), cw_decoder/pipeline.py,
+  cw_decoder/__main__.py, cw-live, AGENTS.md.
+
 ### 0.9.2 — 2026-12-29
 - `cw-watchdog` neu: Shell-Watchdog, der cw-live und cw-web alle 30 s prueft
   und bei Absturz (Suspend/Resume, SIGBUS, Freezer) automatisch neu startet.

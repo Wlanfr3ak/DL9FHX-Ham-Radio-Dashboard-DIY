@@ -37,6 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--suspicious-wpm", type=float, default=45.0, help="Live-Text oberhalb dieser WPM als fragwürdig markieren (0 abschalten)")
     parser.add_argument("--no-bandscan", action="store_true", help="verzögerte Mehrstations-Nachanalyse abschalten")
     parser.add_argument("--no-ft8", action="store_true", help="FT8-Slot-Dekodierung abschalten")
+    parser.add_argument("--no-aprs", action="store_true", help="APRS-AFSK-Dekodierung abschalten")
     parser.add_argument("--qth-lat", type=float, help="eigener Standort (Breitengrad) für Entfernungsanzeige — nie in Repo-Dateien!")
     parser.add_argument("--qth-lon", type=float, help="eigener Standort (Längengrad) für Entfernungsanzeige — nie in Repo-Dateien!")
     parser.add_argument("--scan-window", type=float, default=40.0, help="Bandscan-Analysefenster in Sekunden (Standard: 40)")
@@ -86,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         scan_window_s=args.scan_window,
         scan_interval_s=args.scan_interval,
         ft8=not args.no_ft8,
+        aprs=not args.no_aprs,
         qth_lat=args.qth_lat,
         qth_lon=args.qth_lon,
     )
