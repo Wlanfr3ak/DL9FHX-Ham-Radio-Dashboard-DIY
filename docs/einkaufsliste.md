@@ -65,3 +65,16 @@ Impulsrate im Mitschnitt — niemals zwei Aenderungen gleichzeitig):
 - 2x 3,5-mm-Stereo-Stecker + zweiadriges Kabel: RTS->KEY-Adapter fuer PC-CW-Keying
   (Digirig Audio Ring 2 = RTS-Schalter -> KEY-Buchse FT-897; Y-Kabel, reversibel)
 - Bei Gelegenheit: Netzteil mit Schutzkontakt (langfristige Option gegen Gleichtakt)
+
+## CW-TX-Ausbau (siehe `cw-tx-ausbau.md` fuer beide Wege)
+
+- **Weg 1 (Audio-CW, empfohlen):** Mini-DIN-Stecker 6-pol (PS/2-Form) +
+  geschirmtes 4-adriges Kabel → Digirig-Datenkabel selbst bauen
+  (DATA-Port FT-897: Pin1 DATA IN ← SPK, Pin2 GND, Pin3 PTT ← GPIO3,
+  Pin5 DATA OUT → MIC). Keine Zusatz-Hardware.
+- **Weg 2 (RTS→KEY):** USB→Seriell-Adapter mit herausgefuehrtem RTS/DTR
+  (FT232 o.ae.) + NPN-Transistor (2N2222/BC547) + Basiswiderstand 4,7 kΩ
+  — oder Optokoppler 4N35 fuer galvanische Trennung — + 3,5-mm-Klinken-
+  stecker an die KEY-Buchse des FT-897.
+- CAT-Kabel (USB-seriell → ACC/CAT-Buchse) — QRG/Mode/S-Meter automatisch
+  ins Eventlog (Hamlib).

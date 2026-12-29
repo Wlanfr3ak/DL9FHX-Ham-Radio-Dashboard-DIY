@@ -134,6 +134,13 @@ Das FT8-Pane dekodiert automatisch jeden vollständigen 15-s-Slot des NF-Bandes 
 
 Ein kompletter 1200-Baud-AFSK/AX.25-Decoder (reine stdlib+numpy, `cw_decoder/aprs.py`) laeuft im Hintergrund mit: Steht das Geraet auf dem APRS-Kanal (**ZL: 144,640 MHz FM-N**), werden empfangene APRS-Pakete — Positionen, Statusmeldungen, Messages, Digipeater-Pfade — als `aprs`-Events ins JSONL-Protokoll geschrieben. Kein externes Tool (kein direwolf o.ae.) noetig; Positionspakete liefern lat/lon gleich mit. Selbsttest ohne Funkgeraet: `python3 -m cw_decoder.aprs`. Abschalten: `--no-aprs` bzw. `CW_APRS=off`.
 
+### CW-TX-Ausbau (Doku, 0.9.7)
+
+Zwei dokumentierte Wege vom PC zum CW-Senden: `docs/cw-tx-ausbau.md` —
+Audio-CW ueber selbstgebautes Digirig-Datenkabel (empfohlen, keine
+Zusatzhardware) und klassisches RTS→KEY-Keying mit Transistor an der
+KEY-Buchse. Teileliste in `docs/einkaufsliste.md` ergaenzt.
+
 ### Betrieb-Sektion: QRG + SDR-Monitor (seit 0.9.5)
 
 Die GUI hat eine einklappbare Sektion **„Betrieb: QRG + SDR-Monitor"**:

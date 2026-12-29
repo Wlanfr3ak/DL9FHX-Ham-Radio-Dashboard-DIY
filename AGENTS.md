@@ -48,6 +48,20 @@
 
 ## Changelog
 
+### 0.9.7 — 2026-12-29
+- `docs/cw-tx-ausbau.md` neu: zwei dokumentierte Wege vom PC zum
+  CW-Senden — Weg 1 Audio-CW ueber selbstgebautes Digirig-Datenkabel
+  (DATA-Port-Pinbelegung, getasteter Sinuston = echtes CW, PTT via
+  `bin/digirig-ptt`/GPIO3) und Weg 2 klassisches RTS→KEY-Keying mit
+  NPN-Transistor/Optokoppler an der 3,5-mm-KEY-Buchse (cwdaemon/FLdigi).
+- `docs/einkaufsliste.md`: Teilelisten fuer beide Wege ergaenzt
+  (Mini-DIN-6, USB-Seriell-Adapter, Transistor/Optokoppler, Klinke,
+  CAT-Kabel).
+- `bin/digirig-ptt` neu (uncommitted, noch ungetestet): PTT ueber
+  CM108-GPIO3 per HID-Report — braucht Rechte auf /dev/hidrawN.
+- Betroffen: docs/cw-tx-ausbau.md (neu), docs/einkaufsliste.md,
+  README.md, bin/digirig-ptt (neu).
+
 ### 0.9.6 — 2026-12-29
 - QRG-Setzen stimmt jetzt den Browser-SDR automatisch ab: steht
   `CW_KIWISDR_URL` in `.env` (z.B. `http://sdr.zl2ja.org:8073`), oeffnet
