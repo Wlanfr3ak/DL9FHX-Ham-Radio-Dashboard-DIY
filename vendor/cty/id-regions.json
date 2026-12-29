@@ -1,0 +1,53 @@
+{
+ "_kommentar": "Indonesien: ziffer nach dem praefix (YB-YH, 7A-7I, 8A-8I) kodiert die ORARI-call-area (Permenkominfo 2018 lampiran V). zentroide der provinzgruppen, grob (area 8/9 sehr gross).",
+ "0": {
+  "name": "DKI Jakarta",
+  "lat": -6.2,
+  "lon": 106.85
+ },
+ "1": {
+  "name": "Jawa Barat/Banten",
+  "lat": -6.55,
+  "lon": 107.0
+ },
+ "2": {
+  "name": "Jawa Tengah/Yogyakarta",
+  "lat": -7.1,
+  "lon": 110.3
+ },
+ "3": {
+  "name": "Jawa Timur",
+  "lat": -7.4,
+  "lon": 112.4
+ },
+ "4": {
+  "name": "Sumatera Selatan/Jambi/Lampung/Bengkulu/Babel",
+  "lat": -3.3,
+  "lon": 104.4
+ },
+ "5": {
+  "name": "Sumatera Barat/Riau",
+  "lat": -0.2,
+  "lon": 100.9
+ },
+ "6": {
+  "name": "Aceh/Sumatera Utara",
+  "lat": 3.9,
+  "lon": 97.7
+ },
+ "7": {
+  "name": "Kalimantan",
+  "lat": -0.5,
+  "lon": 113.5
+ },
+ "8": {
+  "name": "Sulawesi/Maluku",
+  "lat": -2.4,
+  "lon": 122.5
+ },
+ "9": {
+  "name": "Bali/Nusa Tenggara/Papua",
+  "lat": -6.5,
+  "lon": 125.0
+ }
+}

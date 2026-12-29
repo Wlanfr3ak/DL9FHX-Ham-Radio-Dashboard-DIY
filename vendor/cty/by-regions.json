@@ -1,0 +1,38 @@
+{
+ "_kommentar": "Belarus: ziffer nach EU/EV/EW = oblast (schema nach ng3k.com/Cis/byelorus.html). 5/9/0 = sondervergabe/reserve -> nicht belegt.",
+ "1": {
+  "name": "Minsk",
+  "lat": 53.9045,
+  "lon": 27.5615
+ },
+ "2": {
+  "name": "Borisov (Minskaya)",
+  "lat": 54.2279,
+  "lon": 28.505
+ },
+ "3": {
+  "name": "Brest",
+  "lat": 52.0976,
+  "lon": 23.6877
+ },
+ "4": {
+  "name": "Grodno",
+  "lat": 53.6694,
+  "lon": 23.8132
+ },
+ "6": {
+  "name": "Vitebsk",
+  "lat": 55.1904,
+  "lon": 30.2049
+ },
+ "7": {
+  "name": "Mogilev",
+  "lat": 53.9007,
+  "lon": 30.3314
+ },
+ "8": {
+  "name": "Gomel",
+  "lat": 52.4345,
+  "lon": 30.9754
+ }
+}

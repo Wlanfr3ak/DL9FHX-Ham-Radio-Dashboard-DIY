@@ -1,0 +1,34 @@
+# Aufnahmen (sensibel, gross)
+recordings/
+recordings-cleaned*/
+
+# Analyse-Arbeitsdaten (enthalten Standortdaten des Operators)
+analysis/
+
+# Dekodierte Protokolle + Sitzungsmetadaten (dist_km-Werte + Pfade erlauben
+# Rueckschluss auf den Operator-Standort; Regel 9)
+decoded/
+logs/
+
+# FT8-Build-Artefakte (Quelltext ist vendored, Binary wird lokal gebaut)
+vendor/ft8_lib/.build/
+vendor/ft8_lib/decode_ft8
+vendor/ft8_lib/gen_ft8
+vendor/ft8_lib/libft8.a
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Lokales
+.env
+*.log
+
+# QRZ-Laufzeit-Cache (on-demand abgefragte Positionen)
+vendor/cty/qrz-cache.json
+
+# Abgeleitete Halter-Ort-Tabellen (personenbezogene Herkunft, Regel 9)
+vendor/cty/*-qth.json

@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+# lokale, gitignorierte konfiguration (z.b. CW_QTH_LAT/CW_QTH_LON) — niemals committen!
+if [[ -f .env ]]; then
+  set -a; source .env; set +a
+fi
+args=()
+if [[ "${CW_GAIN-32}" != "skip" ]]; then
+  args+=(--gain "${CW_GAIN-32}")
+fi
+if [[ "${CW_AGC-off}" != "skip" ]]; then
+  args+=(--agc "${CW_AGC-off}")
+fi
+if [[ -n "${CW_SOURCE-}" ]]; then
+  args+=(--source "$CW_SOURCE")
+fi
+explicit_freq=0
+for arg in "$@"; do
+  case "$arg" in
+    --freq|--freq=*) explicit_freq=1 ;;
+  esac
+done
+if [[ "${CW_DUAL-on}" != "off" && "$explicit_freq" == 0 ]]; then
+  args+=(--dual --lock-freq "${CW_LOCK_FREQ-700}")
+elif [[ "${CW_DUAL-on}" == "off" && -n "${CW_FREQ-}" && "${CW_FREQ}" != "skip" ]]; then
+  args+=(--freq "${CW_FREQ}")
+fi
+if [[ -n "${CW_MAX_MISFIT-}" ]]; then
+  args+=(--max-misfit "${CW_MAX_MISFIT}")
+fi
+if [[ -n "${CW_AUTO_MAX_MISFIT-}" ]]; then
+  args+=(--auto-max-misfit "${CW_AUTO_MAX_MISFIT}")
+fi
+if [[ -n "${CW_SUSPICIOUS_WPM-}" ]]; then
+  args+=(--suspicious-wpm "${CW_SUSPICIOUS_WPM}")
+fi
+if [[ "${CW_BANDSCAN-on}" == "off" ]]; then
+  args+=(--no-bandscan)
+fi
+if [[ "${CW_FT8-on}" == "off" ]]; then
+  args+=(--no-ft8)
+fi
+if [[ -n "${CW_QTH_LAT-}" && -n "${CW_QTH_LON-}" ]]; then
+  args+=(--qth-lat "${CW_QTH_LAT}" --qth-lon "${CW_QTH_LON}")
+fi
+if [[ -n "${CW_SCAN_WINDOW-}" ]]; then
+  args+=(--scan-window "${CW_SCAN_WINDOW}")
+fi
+if [[ -n "${CW_SCAN_INTERVAL-}" ]]; then
+  args+=(--scan-interval "${CW_SCAN_INTERVAL}")
+fi
+mkdir -p logs
+exec python3 -m cw_decoder "${args[@]}" "$@" 2> >(tee -a logs/gui-stderr.log >&2)

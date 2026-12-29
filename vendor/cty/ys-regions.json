@@ -1,0 +1,13 @@
+{
+ "_kommentar": "El Salvador: ziffer nach YS/HU kodiert die departamento-gruppe (schema nach qsl.net/co8tw/prefixes.htm). repraesentative stadt je gruppe. YS9=foreign operators, YS0=portable -> San Salvador.",
+ "0": {"name": "Portable (San Salvador)", "lat": 13.6929, "lon": -89.2182},
+ "1": {"name": "San Salvador", "lat": 13.6929, "lon": -89.2182},
+ "2": {"name": "Santa Ana", "lat": 13.9946, "lon": -89.5598},
+ "3": {"name": "San Miguel", "lat": 13.4452, "lon": -88.0243},
+ "4": {"name": "La Libertad", "lat": 13.4883, "lon": -89.3227},
+ "5": {"name": "Chalatenango/Cuscatlan (Chalatenango)", "lat": 14.0333, "lon": -88.9333},
+ "6": {"name": "Cabanas/La Paz/San Vicente (San Vicente)", "lat": 13.6412, "lon": -88.7854},
+ "7": {"name": "Ahuachapan/Sonsonate (Sonsonate)", "lat": 13.7189, "lon": -89.7242},
+ "8": {"name": "Morazan/La Union/Usulutan (Usulutan)", "lat": 13.3453, "lon": -88.4357},
+ "9": {"name": "Foreign Operators (San Salvador)", "lat": 13.6929, "lon": -89.2182}
+}

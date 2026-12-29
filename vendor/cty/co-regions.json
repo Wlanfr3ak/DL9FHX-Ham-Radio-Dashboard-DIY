@@ -1,0 +1,12 @@
+{
+ "_kommentar": "Kuba: ziffer nach CO/CM/CL/T4 kodiert die provinzgruppe (co8tw): 1=Pinar del Rio, 2=Havanna, 3=Mayabeque/Artemisa, 4=Isla de la Juventud, 5=Matanzas, 6=Cienfuegos/S.Spiritus/Villa Clara, 7=Camagueey/Ciego de Avila, 8=Granma/Guantanamo/Holguin/Santiago/Las Tunas, 0=club/event. zentroide grob.",
+ "1": {"name": "Pinar del Rio", "lat": 22.4, "lon": -83.7},
+ "2": {"name": "La Habana", "lat": 23.1, "lon": -82.37},
+ "3": {"name": "Mayabeque/Artemisa", "lat": 22.8, "lon": -82.6},
+ "4": {"name": "Isla de la Juventud", "lat": 21.67, "lon": -82.83},
+ "5": {"name": "Matanzas", "lat": 23.05, "lon": -81.58},
+ "6": {"name": "Zentrum (Cienfuegos/Sta.Clara)", "lat": 22.15, "lon": -79.9},
+ "7": {"name": "Camagueey/Ciego de Avila", "lat": 21.4, "lon": -78.6},
+ "8": {"name": "Osten (Santiago/Holguin)", "lat": 20.4, "lon": -76.0},
+ "0": {"name": "Kuba (Club/Event)", "lat": 23.1, "lon": -82.4}
+}

@@ -1,0 +1,33 @@
+{
+ "_kommentar": "Turkmenistan: ziffer nach EZ = welayat (schema nach ng3k.com/Cis/turkmen.html). ortsverzeichnis: welayat-hauptstadt.",
+ "3": {
+  "name": "Arkadag (Ahal)",
+  "lat": 37.94,
+  "lon": 58.51
+ },
+ "4": {
+  "name": "Balkanabat",
+  "lat": 39.5108,
+  "lon": 54.3671
+ },
+ "5": {
+  "name": "Mary",
+  "lat": 37.5938,
+  "lon": 61.8303
+ },
+ "6": {
+  "name": "Dashoguz",
+  "lat": 41.8363,
+  "lon": 59.9666
+ },
+ "7": {
+  "name": "Turkmenabat",
+  "lat": 39.0733,
+  "lon": 63.5786
+ },
+ "8": {
+  "name": "Ashgabat",
+  "lat": 37.9601,
+  "lon": 58.3261
+ }
+}

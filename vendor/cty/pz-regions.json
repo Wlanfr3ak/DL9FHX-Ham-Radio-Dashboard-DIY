@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Suriname: ziffer nach PZ kodiert den distrikt (co8tw): 1=Paramaribo/Wanica, 2=Nickerie, 3=Coronie, 4=Saramacca, 5=auslaendische residenten, 6=Para, 7=Brokopondo, 8=Commewijne, 9=Marowijne, 0=spezial. koordinaten = distrikt-hauptort.",
+ "1": {"name": "Paramaribo", "lat": 5.85, "lon": -55.2},
+ "2": {"name": "Nickerie (Nieuw Nickerie)", "lat": 5.95, "lon": -56.99},
+ "3": {"name": "Coronie (Totness)", "lat": 5.9, "lon": -56.3},
+ "4": {"name": "Saramacca (Groningen)", "lat": 5.8, "lon": -55.47},
+ "5": {"name": "Suriname (ausl. Residenten)", "lat": 5.85, "lon": -55.2},
+ "6": {"name": "Para (Onverwacht)", "lat": 5.6, "lon": -55.2},
+ "7": {"name": "Brokopondo", "lat": 5.05, "lon": -54.97},
+ "8": {"name": "Commewijne (Nieuw Amsterdam)", "lat": 5.88, "lon": -55.08},
+ "9": {"name": "Marowijne (Albina)", "lat": 5.5, "lon": -54.05},
+ "0": {"name": "Suriname (Spezial)", "lat": 5.85, "lon": -55.2}
+}

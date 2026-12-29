@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+# lokale, gitignorierte konfiguration (z.b. CW_QTH_LAT/CW_QTH_LON) — niemals committen!
+if [[ -f .env ]]; then
+  set -a; source .env; set +a
+fi
+args=()
+if [[ -n "${CW_QTH_LAT-}" && -n "${CW_QTH_LON-}" ]]; then
+  args+=(--qth-lat "${CW_QTH_LAT}" --qth-lon "${CW_QTH_LON}")
+fi
+if [[ -n "${CW_WEB_PORT-}" ]]; then
+  args+=(--port "${CW_WEB_PORT}")
+fi
+exec python3 -m cw_decoder.web "${args[@]}" "$@"

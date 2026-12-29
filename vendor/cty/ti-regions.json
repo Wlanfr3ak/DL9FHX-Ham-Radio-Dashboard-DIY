@@ -1,0 +1,11 @@
+{
+ "_kommentar": "Costa Rica: ziffer nach TI kodiert die provinz des domizils (RGRR art. 9, decreto 40639-MICITT): 2=San Jose, 3=Cartago, 4=Heredia, 5=Alajuela, 6=Limon, 7=Guanacaste, 8=Puntarenas; TI9=Isla del Coco. 0/1 nicht vergeben. koordinaten = provinzhauptstadt.",
+ "2": {"name": "San Jose", "lat": 9.93, "lon": -84.08},
+ "3": {"name": "Cartago", "lat": 9.86, "lon": -83.92},
+ "4": {"name": "Heredia", "lat": 10.0, "lon": -84.12},
+ "5": {"name": "Alajuela", "lat": 10.02, "lon": -84.21},
+ "6": {"name": "Limon", "lat": 9.99, "lon": -83.03},
+ "7": {"name": "Guanacaste (Liberia)", "lat": 10.63, "lon": -85.44},
+ "8": {"name": "Puntarenas", "lat": 9.98, "lon": -84.83},
+ "9": {"name": "Isla del Coco", "lat": 5.53, "lon": -87.06}
+}

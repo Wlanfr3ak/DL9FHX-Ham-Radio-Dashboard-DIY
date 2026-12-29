@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Tansania: ziffer nach 5H/5I kodiert die region (co8tw): 1=Sansibar/Pemba, 2=Arusha/Kilimanjaro/Tanga, 3=Pwani/Dar es Salaam(+Mafia), 4=Morogoro, 5=Lindi/Mtwara/Ruvuma, 6=Iringa, 7=Mbeya, 8=Kigoma/Rukwa/Tabora, 9=Mwanza/Mara/Shinyanga(+Ukerewe), 0=Dodoma/Singida. zentroide grob.",
+ "1": {"name": "Sansibar/Pemba", "lat": -6.16, "lon": 39.19},
+ "2": {"name": "Norden (Arusha/Kili/Tanga)", "lat": -3.8, "lon": 37.0},
+ "3": {"name": "Dar es Salaam/Pwani", "lat": -6.8, "lon": 39.28},
+ "4": {"name": "Morogoro", "lat": -6.82, "lon": 37.66},
+ "5": {"name": "Sueden (Lindi/Mtwara)", "lat": -10.3, "lon": 39.5},
+ "6": {"name": "Iringa", "lat": -7.77, "lon": 35.69},
+ "7": {"name": "Mbeya", "lat": -8.9, "lon": 33.45},
+ "8": {"name": "Westen (Kigoma/Tabora)", "lat": -5.0, "lon": 32.6},
+ "9": {"name": "Seenorden (Mwanza/Mara)", "lat": -2.9, "lon": 33.0},
+ "0": {"name": "Dodoma/Singida", "lat": -6.17, "lon": 35.74}
+}

@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Panama: ziffer nach HP/HO/H3/H8/H9 kodiert die provinz (u.a. qsl.net/co8tw, pruefungsfragen HP1RCP): 1=Panama, 2=Colon(+San Blas), 3=Chiriqui, 4=Bocas del Toro, 5=Herrera, 6=Veraguas, 7=Darien, 8=Cocle, 9=Los Santos, 0=spezial. koordinaten = provinzhauptstadt.",
+ "1": {"name": "Panama", "lat": 8.98, "lon": -79.52},
+ "2": {"name": "Colon", "lat": 9.36, "lon": -79.9},
+ "3": {"name": "Chiriqui (David)", "lat": 8.43, "lon": -82.43},
+ "4": {"name": "Bocas del Toro", "lat": 9.34, "lon": -82.24},
+ "5": {"name": "Herrera (Chitre)", "lat": 7.96, "lon": -80.43},
+ "6": {"name": "Veraguas (Santiago)", "lat": 8.1, "lon": -80.98},
+ "7": {"name": "Darien (La Palma)", "lat": 8.4, "lon": -78.14},
+ "8": {"name": "Cocle (Penonome)", "lat": 8.52, "lon": -80.36},
+ "9": {"name": "Los Santos (Las Tablas)", "lat": 7.77, "lon": -80.26},
+ "0": {"name": "Panama (Spezial/Event)", "lat": 8.98, "lon": -79.52}
+}

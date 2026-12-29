@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+args=(--no-decode)
+if [[ "${CW_GAIN-32}" != "skip" ]]; then
+  args+=(--gain "${CW_GAIN-32}")
+fi
+if [[ "${CW_AGC-off}" != "skip" ]]; then
+  args+=(--agc "${CW_AGC-off}")
+fi
+if [[ -n "${CW_SOURCE-}" ]]; then
+  args+=(--source "$CW_SOURCE")
+fi
+exec python3 -m cw_decoder "${args[@]}" "$@"

@@ -1,0 +1,28 @@
+{
+ "_kommentar": "Rep. Korea: ziffer nach HL/DS/DT/D7-D9/6K-6N = call-area (wikipedia: call signs in korea). repraesentative stadt je area. 0=club, 8=antarktis (eigenes dxcc), 9=usfk -> nicht belegt.",
+ "1": {
+  "name": "Seoul",
+  "lat": 37.5665,
+  "lon": 126.978
+ },
+ "2": {
+  "name": "Suwon (Gyeonggi)",
+  "lat": 37.2636,
+  "lon": 127.0286
+ },
+ "3": {
+  "name": "Daejeon",
+  "lat": 36.3504,
+  "lon": 127.3845
+ },
+ "4": {
+  "name": "Gwangju",
+  "lat": 35.1595,
+  "lon": 126.8526
+ },
+ "5": {
+  "name": "Busan",
+  "lat": 35.1796,
+  "lon": 129.0756
+ }
+}

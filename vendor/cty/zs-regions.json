@@ -1,0 +1,11 @@
+{
+ "_kommentar": "Suedafrika: ziffer nach ZR/ZS/ZT/ZU kodiert die provinz (ICASA-zonenschema via co8tw): 1=Western Cape, 2=Eastern Cape, 3=Northern Cape, 4=Free State, 5=KwaZulu-Natal, 6=Gauteng/Mpumalanga/NW/Limpopo, 7=Antarktis, 8=Marion Is. (eigenes dxcc), 9/0 unbelegt. koordinaten = provinzhauptstadt.",
+ "1": {"name": "Western Cape (Kapstadt)", "lat": -33.92, "lon": 18.42},
+ "2": {"name": "Eastern Cape (Gqeberha)", "lat": -33.96, "lon": 25.6},
+ "3": {"name": "Northern Cape (Kimberley)", "lat": -28.73, "lon": 24.76},
+ "4": {"name": "Free State (Bloemfontein)", "lat": -29.12, "lon": 26.21},
+ "5": {"name": "KwaZulu-Natal (Durban)", "lat": -29.86, "lon": 31.02},
+ "6": {"name": "Gauteng/Mpumalanga (Jhb)", "lat": -26.2, "lon": 28.05},
+ "7": {"name": "Antarktis", "lat": -70.0, "lon": 2.5},
+ "8": {"name": "Marion Island", "lat": -46.88, "lon": 37.86}
+}

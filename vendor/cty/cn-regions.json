@@ -1,0 +1,53 @@
+{
+ "_kommentar": "China: ziffer nach B = call-area (CRAC-gebietsplan). repraesentative stadt je area (~grob, provinces-gruppen).",
+ "0": {
+  "name": "Lhasa (Xizang)",
+  "lat": 29.652,
+  "lon": 91.1721
+ },
+ "1": {
+  "name": "Beijing",
+  "lat": 39.9042,
+  "lon": 116.4074
+ },
+ "2": {
+  "name": "Shenyang (Nordost)",
+  "lat": 41.8057,
+  "lon": 123.4315
+ },
+ "3": {
+  "name": "Tianjin",
+  "lat": 39.3434,
+  "lon": 117.3616
+ },
+ "4": {
+  "name": "Shanghai",
+  "lat": 31.2304,
+  "lon": 121.4737
+ },
+ "5": {
+  "name": "Hangzhou",
+  "lat": 30.2741,
+  "lon": 120.1551
+ },
+ "6": {
+  "name": "Wuhan",
+  "lat": 30.5928,
+  "lon": 114.3055
+ },
+ "7": {
+  "name": "Guangzhou",
+  "lat": 23.1291,
+  "lon": 113.2644
+ },
+ "8": {
+  "name": "Chengdu",
+  "lat": 30.5728,
+  "lon": 104.0668
+ },
+ "9": {
+  "name": "Xi'an",
+  "lat": 34.3416,
+  "lon": 108.9398
+ }
+}

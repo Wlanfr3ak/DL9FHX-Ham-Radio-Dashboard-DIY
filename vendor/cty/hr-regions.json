@@ -1,0 +1,10 @@
+{
+ "_kommentar": "Honduras: ziffer nach HR/HQ kodiert die zona de operacion (CONATEL-art.62-schema via co8tw): 1=Comayagua/La Paz/F.Morazan, 2=Cortes/Yoro, 3=Atlantida/Colon/El Paraiso/Olancho/Gracias a Dios, 4=Choluteca/Valle, 5=Copan/Lempira/Intibuca/Ocotepeque/Sta.Barbara, 6=Islas de la Bahia, 0=auslaendische operatoren. 7-9 unbekannt (HR7 existiert im CONATEL-register, zone undokumentiert). zentroide grob.",
+ "1": {"name": "Zentrum (Tegucigalpa)", "lat": 14.08, "lon": -87.2},
+ "2": {"name": "Norden (San Pedro Sula)", "lat": 15.5, "lon": -88.03},
+ "3": {"name": "Osten/Kueste (La Ceiba)", "lat": 15.4, "lon": -86.6},
+ "4": {"name": "Sueden (Choluteca)", "lat": 13.3, "lon": -87.19},
+ "5": {"name": "Westen (Sta.Rosa de Copan)", "lat": 14.77, "lon": -88.78},
+ "6": {"name": "Islas de la Bahia (Roatan)", "lat": 16.32, "lon": -86.54},
+ "0": {"name": "Honduras (ausl. Operatoren)", "lat": 14.08, "lon": -87.2}
+}

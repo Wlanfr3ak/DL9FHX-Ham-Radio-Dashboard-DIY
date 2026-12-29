@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Nigeria: ziffer nach 5N/5O kodiert die bundesstaat-gruppe (co8tw): 1=Ogun/Oyo/Ondo, 2=Kwara/Kogi/Niger/Osun, 3=Edo/Delta/Anambra, 4=Enugu/Rivers/Abia, 5=Cross River/Akwa Ibom/Imo/Benue, 6=Plateau/Taraba/Bauchi, 7=Adamawa/Yobe/Borno, 8=Kano/Jigawa, 9=Kaduna/Sokoto/Kebbi/Katsina, 0=Lagos/Abuja-FCT. grobe zentroide.",
+ "1": {"name": "SW (Ibadan/Abeokuta)", "lat": 7.3, "lon": 3.8},
+ "2": {"name": "Mitte-West (Ilorin/Lokoja)", "lat": 8.6, "lon": 5.6},
+ "3": {"name": "Sueden (Benin City/Asaba)", "lat": 6.3, "lon": 6.0},
+ "4": {"name": "SE (Enugu/Port Harcourt)", "lat": 6.0, "lon": 7.2},
+ "5": {"name": "SE-Kueste (Calabar/Makurdi)", "lat": 6.3, "lon": 8.2},
+ "6": {"name": "Zentralhochland (Jos/Bauchi)", "lat": 9.9, "lon": 9.4},
+ "7": {"name": "Nordosten (Maiduguri/Yola)", "lat": 11.0, "lon": 12.6},
+ "8": {"name": "Norden (Kano/Jigawa)", "lat": 11.9, "lon": 8.7},
+ "9": {"name": "Nordwesten (Kaduna/Sokoto)", "lat": 12.0, "lon": 6.3},
+ "0": {"name": "Lagos/Abuja", "lat": 6.45, "lon": 3.39}
+}

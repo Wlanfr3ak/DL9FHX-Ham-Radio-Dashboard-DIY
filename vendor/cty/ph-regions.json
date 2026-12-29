@@ -1,0 +1,48 @@
+{
+ "_kommentar": "Philippinen: ziffer nach dem praefix (DU-DZ, 4D-4I) kodiert den NTC-amateur-radio-district (MC 03-08-2012). zentroide der regionen, grob (district 8 sehr gross).",
+ "1": {
+  "name": "NCR/Calabarzon/Mimaropa (Manila)",
+  "lat": 14.4,
+  "lon": 121.0
+ },
+ "2": {
+  "name": "Ilocos/Cagayan Valley/CAR",
+  "lat": 16.8,
+  "lon": 121.3
+ },
+ "3": {
+  "name": "Central Luzon",
+  "lat": 15.2,
+  "lon": 120.7
+ },
+ "4": {
+  "name": "Bicol",
+  "lat": 13.3,
+  "lon": 123.5
+ },
+ "5": {
+  "name": "Eastern Visayas",
+  "lat": 11.4,
+  "lon": 125.0
+ },
+ "6": {
+  "name": "Western Visayas",
+  "lat": 11.0,
+  "lon": 122.7
+ },
+ "7": {
+  "name": "Central Visayas (Cebu)",
+  "lat": 10.1,
+  "lon": 123.9
+ },
+ "8": {
+  "name": "Zamboanga/Nord-Mindanao/Soccsksargen",
+  "lat": 7.3,
+  "lon": 123.6
+ },
+ "9": {
+  "name": "Davao/Caraga",
+  "lat": 8.0,
+  "lon": 125.6
+ }
+}

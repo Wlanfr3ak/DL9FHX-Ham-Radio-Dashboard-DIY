@@ -1,0 +1,9 @@
+{
+ "_kommentar": "Guatemala: ziffer nach TG/TD kodiert die departamento-gruppe (co8tw-prefixliste): 4=Chimaltenango/Escuintla/Sta.Rosa/Solola/Suchitepequez, 5=Huehuetenango/Quiche/Totonicapan, 6=Chiquimula/Jutiapa/Zacapa, 7=Alta Verapaz/Izabal/Peten, 9=Baja Verapaz/Ciudad/Jalapa/El Progreso/Sacatepequez, 0=spezial. ziffern 1-3,8 unbelegt. grobe zentroide.",
+ "4": {"name": "Sueden (Escuintla)", "lat": 14.3, "lon": -90.9},
+ "5": {"name": "Altiplano (Huehuetenango)", "lat": 15.4, "lon": -91.6},
+ "6": {"name": "Osten (Zacapa)", "lat": 15.0, "lon": -89.6},
+ "7": {"name": "Norden (Coban/Izabal)", "lat": 15.6, "lon": -89.6},
+ "9": {"name": "Zentrum (Guatemala-Stadt)", "lat": 14.63, "lon": -90.55},
+ "0": {"name": "Guatemala (Spezial)", "lat": 14.63, "lon": -90.55}
+}

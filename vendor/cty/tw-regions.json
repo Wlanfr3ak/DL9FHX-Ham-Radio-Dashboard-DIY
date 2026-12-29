@@ -1,0 +1,48 @@
+{
+ "_kommentar": "Taiwan: ziffer nach dem praeifix (B?n...) kodiert die region gemaess NCC-ordnung §27. zentroide, ca. 30-80 km. 0=temporaer entfaellt. BX*=relaisfunkstellen.",
+ "1": {
+  "name": "Keelung/Yilan",
+  "lat": 24.9,
+  "lon": 121.75
+ },
+ "2": {
+  "name": "Taipei/New Taipei",
+  "lat": 25.0,
+  "lon": 121.5
+ },
+ "3": {
+  "name": "Taoyuan/Hsinchu",
+  "lat": 24.85,
+  "lon": 121.1
+ },
+ "4": {
+  "name": "Miaoli/Taichung",
+  "lat": 24.4,
+  "lon": 120.8
+ },
+ "5": {
+  "name": "Changhua/Nantou/Yunlin",
+  "lat": 23.9,
+  "lon": 120.65
+ },
+ "6": {
+  "name": "Chiayi/Tainan",
+  "lat": 23.2,
+  "lon": 120.3
+ },
+ "7": {
+  "name": "Kaohsiung",
+  "lat": 22.7,
+  "lon": 120.35
+ },
+ "8": {
+  "name": "Pingtung/Taitung/Hualien",
+  "lat": 23.3,
+  "lon": 121.0
+ },
+ "9": {
+  "name": "Penghu/Kinmen/Matsu (Inseln)",
+  "lat": 24.4,
+  "lon": 119.3
+ }
+}

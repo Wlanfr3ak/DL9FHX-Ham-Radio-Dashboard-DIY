@@ -1,0 +1,7 @@
+{
+ "_kommentar": "Guyana: ziffer nach 8R kodiert die region (co8tw): 1=E./W. Demerara, 2=E./W. Berbice, 3=Essequibo/Inseln/Mazaruni/Nordwesten/Rupununi. koordinaten = regionszentrum (georgetown bzw. new amsterdam bzw. hinterland).",
+ "1": {"name": "Demerara (Georgetown)", "lat": 6.8, "lon": -58.16},
+ "2": {"name": "Berbice (New Amsterdam)", "lat": 6.25, "lon": -57.52},
+ "3": {"name": "Essequibo/Hinterland", "lat": 5.5, "lon": -60.0},
+ "0": {"name": "Guyana", "lat": 6.8, "lon": -58.16}
+}

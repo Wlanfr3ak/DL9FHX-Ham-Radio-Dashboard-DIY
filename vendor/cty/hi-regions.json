@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Dominikanische Republik: ziffer nach HI kodiert die provinz-gruppe (schema nach qsl.net/co8tw/prefixes.htm). repraesentativer punkt je gruppe. HI1/HI2=inseln, HI0=club -> Santo Domingo. ergaenzung zu hi-qth.json (SDRA-verzeichnis).",
+ "0": {"name": "Club (Santo Domingo)", "lat": 18.4861, "lon": -69.9312},
+ "1": {"name": "Isla Beata", "lat": 17.5833, "lon": -71.5167},
+ "2": {"name": "Isla Saona/Catalina", "lat": 18.1500, "lon": -68.7000},
+ "3": {"name": "Cibao Nord (Santiago)", "lat": 19.4500, "lon": -70.7000},
+ "4": {"name": "Nordwesten (Monte Cristi)", "lat": 19.8489, "lon": -71.6457},
+ "5": {"name": "Suedwesten (Barahona)", "lat": 18.2085, "lon": -71.1008},
+ "6": {"name": "Azua/San Juan/Elías Piña (San Juan)", "lat": 18.8059, "lon": -71.2299},
+ "7": {"name": "Osten (La Romana)", "lat": 18.4273, "lon": -68.9728},
+ "8": {"name": "Santo Domingo/DN/San Cristobal", "lat": 18.4861, "lon": -69.9312},
+ "9": {"name": "Samana/Maria Trinidad Sanchez", "lat": 19.2056, "lon": -69.3365}
+}

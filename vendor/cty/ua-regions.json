@@ -1,0 +1,128 @@
+{
+ "_kommentar": "Ukraine: erster suffix-buchstabe = oblast (call-schema nach ng3k.com/Cis/ukraine.html; weiterhin in gebrauch). ortsverzeichnis: oblast-zentrale. UR-UZ; EM-EO-sondercalls greifen nicht (prefix-filter in geo.py). J: UU#J = krim.",
+ "A": {
+  "name": "Sumy",
+  "lat": 50.9077,
+  "lon": 34.7981
+ },
+ "B": {
+  "name": "Ternopil",
+  "lat": 49.5535,
+  "lon": 25.5948
+ },
+ "C": {
+  "name": "Cherkasy",
+  "lat": 49.4444,
+  "lon": 32.0598
+ },
+ "D": {
+  "name": "Uzhhorod",
+  "lat": 48.6208,
+  "lon": 22.2879
+ },
+ "E": {
+  "name": "Dnipro",
+  "lat": 48.4647,
+  "lon": 35.0462
+ },
+ "F": {
+  "name": "Odesa",
+  "lat": 46.4825,
+  "lon": 30.7233
+ },
+ "G": {
+  "name": "Kherson",
+  "lat": 46.6354,
+  "lon": 32.6169
+ },
+ "H": {
+  "name": "Poltava",
+  "lat": 49.5883,
+  "lon": 34.5514
+ },
+ "I": {
+  "name": "Donetsk",
+  "lat": 48.0159,
+  "lon": 37.8028
+ },
+ "J": {
+  "name": "Simferopol",
+  "lat": 44.9521,
+  "lon": 34.1024
+ },
+ "K": {
+  "name": "Rivne",
+  "lat": 50.6199,
+  "lon": 26.2516
+ },
+ "L": {
+  "name": "Kharkiv",
+  "lat": 49.9935,
+  "lon": 36.2304
+ },
+ "M": {
+  "name": "Luhansk",
+  "lat": 48.574,
+  "lon": 39.3078
+ },
+ "N": {
+  "name": "Vinnytsia",
+  "lat": 49.2331,
+  "lon": 28.4682
+ },
+ "P": {
+  "name": "Lutsk",
+  "lat": 50.7472,
+  "lon": 25.3254
+ },
+ "Q": {
+  "name": "Zaporizhzhia",
+  "lat": 47.8388,
+  "lon": 35.1396
+ },
+ "R": {
+  "name": "Chernihiv",
+  "lat": 51.4982,
+  "lon": 31.2893
+ },
+ "S": {
+  "name": "Ivano-Frankivsk",
+  "lat": 48.9226,
+  "lon": 24.7111
+ },
+ "T": {
+  "name": "Khmelnytskyi",
+  "lat": 49.423,
+  "lon": 26.9871
+ },
+ "U": {
+  "name": "Kyiv",
+  "lat": 50.4501,
+  "lon": 30.5234
+ },
+ "V": {
+  "name": "Kropyvnytskyi",
+  "lat": 48.5079,
+  "lon": 32.2623
+ },
+ "W": {
+  "name": "Lviv",
+  "lat": 49.8397,
+  "lon": 24.0297
+ },
+ "X": {
+  "name": "Zhytomyr",
+  "lat": 50.2547,
+  "lon": 28.6587
+ },
+ "Y": {
+  "name": "Chernivtsi",
+  "lat": 48.2921,
+  "lon": 25.9358
+ },
+ "Z": {
+  "name": "Mykolaiv",
+  "lat": 46.975,
+  "lon": 31.9946
+ }
+}

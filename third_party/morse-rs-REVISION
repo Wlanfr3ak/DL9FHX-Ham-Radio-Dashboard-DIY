@@ -1,0 +1,4 @@
+upstream=https://github.com/navado/morse-rs
+revision=378674bac41fb334ad510cd8757a23daddde71b5
+version=0.2.0
+built locally with: cargo build --release --locked -p morse-cli

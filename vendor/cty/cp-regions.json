@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Bolivien: ziffer nach CP kodiert das departamento (co8tw): 1=La Paz, 2=Chuquisaca, 3=Oruro, 4=Potosi, 5=Cochabamba, 6=Santa Cruz, 7=Tarija, 8=Beni, 9=Pando, 0=club/event. koordinaten = departamento-hauptstadt.",
+ "1": {"name": "La Paz", "lat": -16.5, "lon": -68.15},
+ "2": {"name": "Chuquisaca (Sucre)", "lat": -19.03, "lon": -65.26},
+ "3": {"name": "Oruro", "lat": -17.97, "lon": -67.11},
+ "4": {"name": "Potosi", "lat": -19.59, "lon": -65.75},
+ "5": {"name": "Cochabamba", "lat": -17.39, "lon": -66.16},
+ "6": {"name": "Santa Cruz", "lat": -17.8, "lon": -63.18},
+ "7": {"name": "Tarija", "lat": -21.53, "lon": -64.73},
+ "8": {"name": "Beni (Trinidad)", "lat": -14.83, "lon": -64.9},
+ "9": {"name": "Pando (Cobija)", "lat": -11.03, "lon": -68.73},
+ "0": {"name": "Bolivien (Club/Event)", "lat": -16.5, "lon": -68.15}
+}

@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Nicaragua: ziffer nach YN/H6/H7/HT kodiert die departamento-gruppe (schema nach qsl.net/co8tw/prefixes.htm). repraesentative stadt je gruppe. YN0=special/club -> Managua.",
+ "0": {"name": "Special/Club (Managua)", "lat": 12.1149, "lon": -86.2362},
+ "1": {"name": "Managua", "lat": 12.1149, "lon": -86.2362},
+ "2": {"name": "Granada", "lat": 11.9299, "lon": -85.9560},
+ "3": {"name": "Leon", "lat": 12.4379, "lon": -86.8780},
+ "4": {"name": "Chontales/Rio San Juan/Zelaya (Juigalpa)", "lat": 12.1063, "lon": -85.3648},
+ "5": {"name": "Carazo/Rivas (Jinotepe)", "lat": 11.8495, "lon": -86.1990},
+ "6": {"name": "Chinandega", "lat": 12.6294, "lon": -87.1289},
+ "7": {"name": "Masaya", "lat": 11.9744, "lon": -86.0942},
+ "8": {"name": "Esteli/Madriz/Nueva Segovia (Esteli)", "lat": 13.0851, "lon": -86.3530},
+ "9": {"name": "Boaco/Jinotega/Matagalpa (Matagalpa)", "lat": 12.9288, "lon": -85.9171}
+}

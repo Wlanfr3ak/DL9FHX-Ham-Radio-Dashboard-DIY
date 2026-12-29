@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Kolumbien: ziffer nach HJ/HK kodiert die zone (decreto 1078/2015 art. 2.2.5.7.1: 1=Atlantico/Bolivar/Cordoba/Sucre, 2=Guajira/Magdalena/Cesar/Nte.Santander, 3=Cundinamarca+DC/Meta/Vichada, 4=Antioquia/Choco, 5=Valle/Cauca, 6=Caldas/Tolima/Risaralda/Quindio/Huila, 7=Santander/Boyaca/Arauca/Casanare, 8=Narino/Putumayo/Caqueta, 9=Amazonas/Vaupes/Guainia/Guaviare, 0=inseln/maritim). zentroide grob.",
+ "1": {"name": "Caribe (Barranquilla)", "lat": 10.6, "lon": -74.6},
+ "2": {"name": "NE-Karibe (Sta.Marta/Cucuta)", "lat": 9.7, "lon": -73.3},
+ "3": {"name": "Zentrum (Bogota)", "lat": 4.6, "lon": -74.1},
+ "4": {"name": "Antioquia (Medellin)", "lat": 6.25, "lon": -75.6},
+ "5": {"name": "Suedwesten (Cali)", "lat": 3.45, "lon": -76.5},
+ "6": {"name": "Eje Cafetero/Huila", "lat": 4.9, "lon": -75.4},
+ "7": {"name": "Nordosten (Bucaramanga)", "lat": 7.1, "lon": -73.1},
+ "8": {"name": "Sueden (Pasto)", "lat": 1.3, "lon": -77.2},
+ "9": {"name": "Amazonien", "lat": 1.5, "lon": -70.5},
+ "0": {"name": "Inseln (San Andres/Malpelo)", "lat": 12.58, "lon": -81.7}
+}

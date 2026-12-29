@@ -1,0 +1,13 @@
+{
+ "_kommentar": "Paraguay: ziffer nach ZP kodiert die departamento-gruppe (co8tw): 1=Boqueron/Chaco/Nva.Asuncion, 2=Alto Paraguay/Pdte.Hayes, 3=Amambay/Concepcion, 4=Canindeyu/San Pedro, 5=Asuncion, 6=Central/Cordillera/Paraguari, 7=Caaguazu/Caazapa/Guaira, 8=Misiones/Neembucu, 9=Alto Parana/Itapua, 0=mobil/club. grobe zentroide.",
+ "1": {"name": "Chaco (Filadelfia)", "lat": -21.5, "lon": -61.5},
+ "2": {"name": "Alto Paraguay (Fuerte Olimpo)", "lat": -21.7, "lon": -57.9},
+ "3": {"name": "Norden (Concepcion/PJC)", "lat": -23.0, "lon": -56.6},
+ "4": {"name": "Osten (San Pedro/Salto Guaira)", "lat": -24.1, "lon": -55.7},
+ "5": {"name": "Asuncion", "lat": -25.28, "lon": -57.65},
+ "6": {"name": "Zentrum (Cordillera)", "lat": -25.4, "lon": -57.3},
+ "7": {"name": "Mitte (Caaguazu/Villarrica)", "lat": -25.6, "lon": -56.0},
+ "8": {"name": "Sueden (Pilar/San Juan Bautista)", "lat": -26.7, "lon": -57.8},
+ "9": {"name": "Suedosten (CDE/Encarnacion)", "lat": -26.4, "lon": -55.3},
+ "0": {"name": "Paraguay (mobil/club)", "lat": -25.28, "lon": -57.65}
+}
