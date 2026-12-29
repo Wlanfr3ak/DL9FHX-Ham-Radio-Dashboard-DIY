@@ -111,6 +111,12 @@ class FT8Worker:
             if slot_end <= self.last_slot_end or now < slot_end + 0.6:
                 continue
             self.last_slot_end = slot_end
+            lag = self.pipeline.ring_epoch_reanchor(now)
+            if lag is not None:
+                self.pipeline.emit(
+                    "warning",
+                    message=f"Capture-Luecke {lag:.0f} s erkannt (Suspend?) — FT8-Slot-Anker neu gesetzt",
+                )
             epoch0 = self.pipeline.capture_epoch0
             if epoch0 is None:
                 continue

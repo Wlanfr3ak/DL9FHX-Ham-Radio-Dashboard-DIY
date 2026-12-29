@@ -134,6 +134,22 @@ Das FT8-Pane dekodiert automatisch jeden vollständigen 15-s-Slot des NF-Bandes 
 
 Ein kompletter 1200-Baud-AFSK/AX.25-Decoder (reine stdlib+numpy, `cw_decoder/aprs.py`) laeuft im Hintergrund mit: Steht das Geraet auf dem APRS-Kanal (**ZL: 144,640 MHz FM-N**), werden empfangene APRS-Pakete — Positionen, Statusmeldungen, Messages, Digipeater-Pfade — als `aprs`-Events ins JSONL-Protokoll geschrieben. Kein externes Tool (kein direwolf o.ae.) noetig; Positionspakete liefern lat/lon gleich mit. Selbsttest ohne Funkgeraet: `python3 -m cw_decoder.aprs`. Abschalten: `--no-aprs` bzw. `CW_APRS=off`.
 
+### Betrieb-Sektion: QRG + SDR-Monitor (seit 0.9.5)
+
+Die GUI hat eine einklappbare Sektion **„Betrieb: QRG + SDR-Monitor"**:
+
+- **QRG-Feld** — solange kein CAT-Kabel am Standort ist, die aktuell am Funkgeraet eingestellte Frequenz in MHz eintragen (z.B. `7.074` oder `14.074`) und mit Enter/setzen uebernehmen. Das schreibt ein `{"kind":"qrg","freq_hz":…}`-Ereignis ins JSONL, damit spaetere Analysen wissen, welche QRG zum Audio gehoerte.
+- **● REC / ■ STOP** — schneidet den Lautsprecher-Ausgang mit (PipeWire-Sink) nach `recordings/sdr-monitor-<ts>.wav`. Gedacht fuer Remote-SDR-Monitoring im Browser (KiwiSDR/OpenWebRX): beim Senden hoert man sich selbst ueber den fernen Empfaenger — Ersatz fuer den fehlenden MONI-Eingang des FT-897. Start/Stop werden als `sdr_monitor_start/stop`-Events geloggt; beim Schliessen der GUI endet die Aufnahme sauber.
+- **Auto-REC ab (UTC)** — Uhrzeit `HH:MM` eintragen und „armen": die Aufnahme startet dann einmalig automatisch (z.B. vor einem Sked). Liegt die Uhrzeit in der Vergangenheit, gilt der naechste Tag.
+
+### DX-Cluster-Spot-Monitor `dx-watch` (seit 0.9.5)
+
+```bash
+./dx-watch DK7LJ,DL9FHX 60   # Rufzeichen (kommagetrennt) + Poll-Intervall Sek.
+```
+
+Pollt die DX-Summit-API (`/api/v1/spots`, reine stdlib) und meldet neue Spots der Zielrufzeichen per Terminal-Bell, `notify-send` und `logs/dx-watch.log`. Substring-Match: `DL9FHX` faengt auch `DL9FHX/ZL` und `ZL/DL9FHX` ab. Nuetzlich fuer Skeds ohne feste QRG — sobald die Gegenstation gespottet wird, weiss man die Frequenz.
+
 ### Lokale Web-Ansicht (seit 0.4.0)
 
 ```bash

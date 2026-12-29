@@ -275,6 +275,14 @@ class LiveGui:
         self.gain_status = tk.StringVar(value="Gain: —")
         self.views: dict[str, DecoderView] = {}
         self._closing = False
+        self.sdr_rec_proc = None
+        self.sdr_rec_path = None
+        self.sdr_auto_target: int | None = None  # epoch-sekunden des auto-rec
+        self.qrg_mhz: float | None = None
+        self.dx_hit = None          # letzter unbestaetigter dx-watch-Treffer
+        self.dx_seen_id = None      # bereits gezeigte Treffer-IDs
+        self.dx_blink = False       # blink-phase
+        self.dx_state_path = pipeline.config.log_dir / "dx-watch-state.json"
 
         self._build()
         self.root.protocol("WM_DELETE_WINDOW", self.close)
@@ -282,6 +290,8 @@ class LiveGui:
         self.root.after(500, self.update_recording_stats)
         self._update_clock()
         self._update_gain_label()
+        self._restore_gui_state()
+        self._tick_sdr_auto()
 
     def _refit_height(self) -> None:
         """Nach dem Ein-/Ausklappen die Fensterhoehe an den Inhalt anpassen."""
@@ -394,11 +404,39 @@ class LiveGui:
             row=0, column=6, padx=(5, 0)
         )
 
+        op_sec = Collapsible(outer, "Betrieb: QRG + SDR-Monitor", on_toggle=self._refit_height)
+        op_sec.grid(row=3, column=0, sticky="ew", pady=(3, 0))
+        op_frame = op_sec.body
+        op_frame.columnconfigure(6, weight=1)
+        ttk.Label(op_frame, text="QRG (MHz):").grid(row=0, column=0, padx=(6, 2), pady=3)
+        self.qrg_entry = ttk.Entry(op_frame, width=11)
+        self.qrg_entry.grid(row=0, column=1, padx=(0, 4))
+        self.qrg_entry.bind("<Return>", lambda _e: self.apply_qrg())
+        ttk.Button(op_frame, text="setzen", width=7, command=self.apply_qrg).grid(row=0, column=2, padx=(0, 8))
+        self.qrg_status = tk.StringVar(value="—")
+        ttk.Label(op_frame, textvariable=self.qrg_status, style="Muted.TLabel").grid(row=0, column=3, sticky="w")
+        self.sdr_rec_btn = ttk.Button(op_frame, text="● REC", width=8, command=self.toggle_sdr_rec)
+        self.sdr_rec_btn.grid(row=0, column=4, padx=(14, 4))
+        self.sdr_rec_status = tk.StringVar(value="SDR-Monitor: aus")
+        ttk.Label(op_frame, textvariable=self.sdr_rec_status, style="Muted.TLabel").grid(row=0, column=5, sticky="w")
+        self.dx_btn = tk.Button(op_frame, text="DX", width=20, command=self.dx_ack,
+                                bg="#2b2b2b", fg="#888888", activebackground="#3a3a3a",
+                                relief="ridge", bd=1)
+        self.dx_btn.grid(row=0, column=6, padx=6, pady=3, sticky="ew")
+        ttk.Button(op_frame, text="⊙ jetzt", width=8, command=self.qrg_now_hint).grid(row=0, column=7, padx=6, pady=3, sticky="e")
+        ttk.Label(op_frame, text="Auto-REC ab (UTC):").grid(row=1, column=0, columnspan=2, padx=(6, 2), sticky="e")
+        self.sdr_auto_entry = ttk.Entry(op_frame, width=7)
+        self.sdr_auto_entry.grid(row=1, column=2, padx=(0, 4))
+        self.sdr_auto_btn = ttk.Button(op_frame, text="armen", width=7, command=self.arm_sdr_auto)
+        self.sdr_auto_btn.grid(row=1, column=3, padx=(0, 8), sticky="w")
+        self.sdr_auto_status = tk.StringVar(value="")
+        ttk.Label(op_frame, textvariable=self.sdr_auto_status, style="Muted.TLabel").grid(row=1, column=4, columnspan=4, sticky="w")
+
         dec_sec = Collapsible(outer, "Decoder: CW-Text", on_toggle=self._refit_height)
-        dec_sec.grid(row=3, column=0, sticky="nsew", pady=(5, 3))
+        dec_sec.grid(row=4, column=0, sticky="nsew", pady=(5, 3))
         decoder_container = dec_sec.body
         decoder_container.columnconfigure(0, weight=1)
-        outer.rowconfigure(3, weight=1)
+        outer.rowconfigure(4, weight=1)
         compact = len(self.decoder_specs) > 1
         for row, spec in enumerate(self.decoder_specs):
             view = DecoderView(
@@ -413,7 +451,7 @@ class LiveGui:
             self.views[view.decoder_id] = view
 
         scan_sec = Collapsible(outer, "Bandscan: alle Stationen im NF-Band (verzögerte Nachanalyse)", on_toggle=self._refit_height)
-        scan_sec.grid(row=4, column=0, sticky="ew", pady=(0, 3))
+        scan_sec.grid(row=5, column=0, sticky="ew", pady=(0, 3))
         scan_frame = scan_sec.body
         scan_header = ttk.Frame(scan_frame)
         scan_header.grid(row=0, column=0, sticky="ew")
@@ -451,7 +489,7 @@ class LiveGui:
             scan_sec.grid_remove()
 
         ft8_sec = Collapsible(outer, "FT8: slotweise Dekodierung (15 s, wanduhrgenau)", on_toggle=self._refit_height)
-        ft8_sec.grid(row=5, column=0, sticky="ew", pady=(0, 3))
+        ft8_sec.grid(row=6, column=0, sticky="ew", pady=(0, 3))
         ft8_frame = ft8_sec.body
         ft8_header = ttk.Frame(ft8_frame)
         ft8_header.grid(row=0, column=0, sticky="ew")
@@ -490,7 +528,7 @@ class LiveGui:
             ft8_sec.grid_remove()
 
         bottom = ttk.Frame(outer)
-        bottom.grid(row=6, column=0, sticky="ew", pady=(4, 0))
+        bottom.grid(row=7, column=0, sticky="ew", pady=(4, 0))
         bottom.columnconfigure(0, weight=1)
         self.bottom_status = ttk.Label(bottom, text="bereit")
         self.bottom_status.grid(row=0, column=0, sticky="w")
@@ -580,6 +618,184 @@ class LiveGui:
     def redraw_all_decoders(self) -> None:
         for view in self.views.values():
             view.redraw_decoded_text()
+
+    def apply_qrg(self) -> None:
+        """Manuell eingetragene Empfangsfrequenz ins Event-Log schreiben
+        (Ersatz fuer CAT bis das Kabel da ist)."""
+        raw = self.qrg_entry.get().strip().replace(",", ".")
+        try:
+            mhz = float(raw)
+        except ValueError:
+            self.qrg_status.set(f"ungueltig: {raw!r}")
+            return
+        if not (0.03 <= mhz <= 3000):
+            self.qrg_status.set(f"ausserhalb Bereich: {mhz} MHz")
+            return
+        self.qrg_mhz = mhz
+        self.qrg_status.set(f"{mhz:.4f} MHz — geloggt")
+        self.pipeline.log_event("qrg", freq_hz=round(mhz * 1e6), source="manual")
+        self._save_gui_state()
+
+    def qrg_now_hint(self) -> None:
+        """Hinweis, was gemeint ist — Feld bewusst leer lassen wenn unbekannt."""
+        self.qrg_status.set("z.B. 7.074 oder 14.074 — <Enter> speichert ins Log")
+
+    def toggle_sdr_rec(self) -> None:
+        """SDR-Monitor-Aufnahme (Lautsprecher-Ausgang = Browser-SDR-Audio) start/stop."""
+        if self.sdr_rec_proc is not None and self.sdr_rec_proc.poll() is None:
+            self.sdr_rec_proc.send_signal(__import__("signal").SIGINT)
+            try:
+                self.sdr_rec_proc.wait(timeout=5)
+            except Exception:
+                self.sdr_rec_proc.kill()
+            self.sdr_rec_proc = None
+            self.sdr_rec_btn.configure(text="● REC")
+            self.sdr_rec_status.set("SDR-Monitor: aus")
+            self.pipeline.log_event("sdr_monitor_stop", path=str(self.sdr_rec_path or ""))
+            self.sdr_rec_path = None
+            return
+        import subprocess
+        from datetime import datetime
+        try:
+            sink = subprocess.run(
+                ["pactl", "get-default-sink"], capture_output=True, text=True, timeout=5,
+            ).stdout.strip()
+        except Exception:
+            sink = ""
+        if not sink:
+            sink = "alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink"
+        stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        path = self.pipeline.config.output_dir / f"sdr-monitor-{stamp}.wav"
+        cmd = ["pw-record", "--target", sink, "--raw", "--format", "s16",
+               "--rate", "48000", "--channels", "1", str(path)]
+        try:
+            self.sdr_rec_proc = subprocess.Popen(
+                cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except FileNotFoundError:
+            self.sdr_rec_status.set("pw-record fehlt!")
+            return
+        self.sdr_rec_path = path
+        self.sdr_rec_btn.configure(text="■ STOP")
+        self.sdr_rec_status.set(f"REC → {path.name}")
+        self.pipeline.log_event("sdr_monitor_start", path=str(path), sink=sink)
+
+    def arm_sdr_auto(self) -> None:
+        """Auto-Start der SDR-Monitor-Aufnahme zu einer UTC-Uhrzeit (HH:MM)
+        scharf schalten; einmalige Ausloesung, danach wieder unarmed."""
+        raw = self.sdr_auto_entry.get().strip()
+        if not raw:
+            self.sdr_auto_target = None
+            self.sdr_auto_status.set("Auto-REC: aus")
+            self._save_gui_state()
+            return
+        import re
+        from datetime import datetime, timezone
+        m = re.fullmatch(r"(\d{1,2})[:.]?(\d{2})", raw)
+        if not m:
+            self.sdr_auto_status.set(f"ungueltig: {raw!r} (Format HH:MM)")
+            return
+        hh, mm = int(m.group(1)), int(m.group(2))
+        now = datetime.now(timezone.utc)
+        target = now.replace(hour=hh % 24, minute=mm % 60, second=0, microsecond=0)
+        if target.timestamp() <= now.timestamp():
+            from datetime import timedelta
+            target += timedelta(days=1)
+        self.sdr_auto_target = int(target.timestamp())
+        self.sdr_auto_status.set(f"gearmt: REC ab {hh:02d}:{mm:02d} UTC")
+        self._save_gui_state()
+
+    def _tick_sdr_auto(self) -> None:
+        """1-s-Tick: loest die gearte SDR-Monitor-Aufnahme aus, pollt den
+        dx-watch-State und laesst den DX-Button bei neuem Spot blinken."""
+        if self.sdr_auto_target is not None:
+            import time as _t
+            if _t.time() >= self.sdr_auto_target:
+                self.sdr_auto_target = None
+                self.sdr_auto_status.set("")
+                if self.sdr_rec_proc is None or self.sdr_rec_proc.poll() is not None:
+                    self.toggle_sdr_rec()
+                    self.sdr_rec_status.set(self.sdr_rec_status.get() + " [auto]")
+        try:
+            if self.dx_state_path.exists():
+                import json as _json
+                hit = _json.loads(self.dx_state_path.read_text())
+                if hit.get("hit_id") != self.dx_seen_id:
+                    self.dx_seen_id = hit.get("hit_id")
+                    self.dx_hit = hit
+        except Exception:
+            pass
+        self.dx_blink = not self.dx_blink
+        if self.dx_hit is not None:
+            if self.dx_blink:
+                self.dx_btn.configure(
+                    text=f"DX! {self.dx_hit.get('call','')} {self.dx_hit.get('freq_mhz','')} MHz",
+                    bg="#cc5500", fg="#ffffff", activebackground="#cc5500")
+            else:
+                self.dx_btn.configure(
+                    text=f"DX! {self.dx_hit.get('call','')} {self.dx_hit.get('freq_mhz','')} MHz",
+                    bg="#2b2b2b", fg="#ffaa66", activebackground="#3a3a3a")
+        if self.root.winfo_exists():
+            self.root.after(1000, self._tick_sdr_auto)
+
+    def dx_ack(self) -> None:
+        """Blinkenden DX-Button quittieren: uebernimmt die gespottete QRG ins
+        Eingabefeld und loggt sie sofort (ein Klick = QRG ist gesetzt)."""
+        if self.dx_hit is None:
+            return
+        mhz = self.dx_hit.get("freq_mhz")
+        if mhz:
+            self.qrg_entry.delete(0, tk.END)
+            self.qrg_entry.insert(0, f"{mhz:.4f}")
+            self.apply_qrg()
+        call = self.dx_hit.get("call", "")
+        band = self.dx_hit.get("band", "")
+        spotter = self.dx_hit.get("spotter", "")
+        self.pipeline.log_event(
+            "dx_spot_ack", call=call, freq_mhz=mhz, band=band, spotter=spotter)
+        self.dx_hit = None
+        self.dx_btn.configure(text="DX", bg="#2b2b2b", fg="#888888",
+                              activebackground="#3a3a3a")
+        self.qrg_status.set(f"{call} via {spotter} uebernommen")
+
+    def _save_gui_state(self) -> None:
+        """QRG + Auto-REC-Zeit persistieren — ueberlebt cw-live-Neustarts."""
+        try:
+            import json as _json
+            state = {
+                "qrg_mhz": self.qrg_mhz,
+                "sdr_auto_raw": self.sdr_auto_entry.get() if hasattr(self, "sdr_auto_entry") else "",
+                "sdr_auto_target": self.sdr_auto_target,
+            }
+            (self.pipeline.config.log_dir / "gui-state.json").write_text(
+                _json.dumps(state))
+        except Exception:
+            pass
+
+    def _restore_gui_state(self) -> None:
+        """Persistierte Feldwerte nach dem Bau wieder einsetzen."""
+        try:
+            import json as _json
+            state = _json.loads(
+                (self.pipeline.config.log_dir / "gui-state.json").read_text())
+        except Exception:
+            return
+        if state.get("qrg_mhz"):
+            self.qrg_mhz = state["qrg_mhz"]
+            self.qrg_entry.delete(0, tk.END)
+            self.qrg_entry.insert(0, f"{state['qrg_mhz']:.4f}")
+            self.qrg_status.set(f"{state['qrg_mhz']:.4f} MHz — restauriert")
+        if state.get("sdr_auto_raw"):
+            self.sdr_auto_entry.delete(0, tk.END)
+            self.sdr_auto_entry.insert(0, state["sdr_auto_raw"])
+        target = state.get("sdr_auto_target")
+        if target:
+            import time as _t
+            from datetime import datetime, timezone
+            if target > _t.time():
+                self.sdr_auto_target = int(target)
+                ts = datetime.fromtimestamp(target, timezone.utc)
+                self.sdr_auto_status.set(
+                    f"gearmt (restauriert): REC ab {ts:%H:%M} UTC")
 
     def change_gain(self, delta: int) -> None:
         try:
@@ -746,6 +962,12 @@ class LiveGui:
         self._closing = True
         self.bottom_status.configure(text="stoppe und schreibe FLAC-Container fertig …")
         self.root.update_idletasks()
+        if self.sdr_rec_proc is not None and self.sdr_rec_proc.poll() is None:
+            self.sdr_rec_proc.send_signal(__import__("signal").SIGINT)
+            try:
+                self.sdr_rec_proc.wait(timeout=5)
+            except Exception:
+                self.sdr_rec_proc.kill()
         self.pipeline.stop()
         self.root.destroy()
 

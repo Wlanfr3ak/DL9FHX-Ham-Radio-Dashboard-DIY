@@ -197,6 +197,21 @@ class CWPipeline:
         }
         self.events.put(event)
 
+    def log_event(self, kind: str, **data) -> None:
+        """Ein Freitext-Ereignis (z.B. manuell gesetzte QRG) ins JSONL und in
+        die GUI-Queue stellen — komplementaer zu den Thread-internen Writes."""
+        event = {
+            "kind": kind,
+            "wall_time": datetime.now().astimezone().isoformat(timespec="milliseconds"),
+            **data,
+        }
+        if self.events_file is not None:
+            try:
+                self.events_file.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
+            except Exception:
+                pass
+        self.events.put(event)
+
     def start(self) -> None:
         if self.capture_proc is not None:
             raise PipelineError("Pipeline läuft bereits")
@@ -695,6 +710,24 @@ class CWPipeline:
                 except OSError:
                     pass
                 self.emit("aprs", event=event)
+
+    def ring_epoch_reanchor(self, now: float, max_lag_s: float = 3.0) -> float | None:
+        """Wanduhr-Anker des Ringpuffers ggf. neu setzen.
+
+        Nach Suspend/Resume bleibt ring_samples_written um die Schlafdauer
+        hinter der Wanduhr-Erwartung (now - capture_epoch0) zurueck; ohne
+        Neuankerung landen wanduhrgenaue Slots (FT8) dauerhaft ausserhalb
+        des Puffers. Gibt die erkannte Luecke in Sekunden zurueck, sonst None.
+        """
+        if self.capture_epoch0 is None:
+            return None
+        with self.ring_lock:
+            total = self.ring_samples_written
+        lag = (now - self.capture_epoch0) - total / float(self.config.rate)
+        if lag > max_lag_s:
+            self.capture_epoch0 = now - total / float(self.config.rate)
+            return lag
+        return None
 
     def ring_slice(self, start_sample: int, count: int) -> np.ndarray | None:
         """Absoluter Schnitt aus dem Ringpuffer (fuer wanduhrgenaue FT8-Slots)."""

@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""dx-watch — DX-Cluster-Spot-Monitor fuer eine Zielstation.
+
+Pollt die DX-Summit-API (dxsummit.fi) zyklisch und meldet neue Spots,
+bei denen das Ziel-Rufzeichen als dx_call auftaucht. Alarm per
+Terminal-Bell + Zeile auf stdout + Logdatei logs/dx-watch.log.
+
+Aufruf:  ./dx-watch [RUFZEICHEN[,CALL2,...]] [INTERVALL_SEK]
+         (Standard: DK7LJ, 60 s)
+Beenden: Strg+C
+"""
+import json
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+TARGETS = {(t.strip().upper()) for t in
+           (sys.argv[1] if len(sys.argv) > 1 else "DK7LJ").split(",") if t.strip()}
+INTERVAL = int(sys.argv[2]) if len(sys.argv) > 2 else 60
+URL = "https://www.dxsummit.fi/api/v1/spots"
+LOG = Path(__file__).resolve().parent / "logs" / "dx-watch.log"
+STATE = Path(__file__).resolve().parent / "logs" / "dx-watch-state.json"
+
+
+def log_line(text: str) -> None:
+    LOG.parent.mkdir(exist_ok=True)
+    with LOG.open("a") as fh:
+        fh.write(text + "\n")
+
+
+def fetch() -> list[dict]:
+    req = urllib.request.Request(URL, headers={"User-Agent": "dx-watch/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def band_label(khz: float) -> str:
+    if 7000 <= khz <= 7300:
+        return "40m"
+    if 3500 <= khz <= 3800:
+        return "80m"
+    if 14000 <= khz <= 14350:
+        return "20m"
+    if 18068 <= khz <= 18168:
+        return "17m"
+    if 21000 <= khz <= 21450:
+        return "15m"
+    if 24890 <= khz <= 24990:
+        return "12m"
+    if 28000 <= khz <= 29700:
+        return "10m"
+    if 1800 <= khz <= 2000:
+        return "160m"
+    return "?"
+
+
+def main() -> None:
+    seen: set[int] = set()
+    print(f"dx-watch: suche Spots von {sorted(TARGETS)}, Intervall {INTERVAL}s (Strg+C = Ende)")
+    log_line(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} start targets={sorted(TARGETS)}")
+    first = True
+    while True:
+        try:
+            spots = fetch()
+        except Exception as exc:  # Netz-Aussetzer tolerieren
+            print(f"{datetime.now():%H:%M:%S} fetch-Fehler: {exc}")
+            time.sleep(INTERVAL)
+            continue
+        hits = []
+        for s in spots:
+            sid = s.get("id")
+            if sid in seen:
+                continue
+            seen.add(sid)
+            dx = str(s.get("dx_call", "")).upper()
+            if any(t in dx or dx in t for t in TARGETS if dx):
+                hits.append(s)
+        if first:
+            print(f"{len(spots)} Spots im Feed geladen — lausche auf neue Meldungen …")
+            first = False
+        for s in hits:
+            khz = float(s.get("frequency") or 0)
+            line = (f"{s.get('time','')}  {khz/1000:8.4f} MHz ({band_label(khz)})  "
+                    f"{s.get('dx_call','')}  via {s.get('de_call','')}  "
+                    f"{s.get('dx_country','')}  «{s.get('info') or ''}»")
+            print("\a*** " + line)          # Bell + Ausgabe
+            log_line(line)
+            # State-Datei fuer die GUI (blinkender DX-Button liest sie aus)
+            try:
+                STATE.write_text(json.dumps({
+                    "hit_id": s.get("id"),
+                    "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "call": str(s.get("dx_call", "")),
+                    "freq_mhz": round(khz / 1000.0, 5),
+                    "band": band_label(khz),
+                    "spotter": str(s.get("de_call", "")),
+                    "country": str(s.get("dx_country", "")),
+                    "info": str(s.get("info") or ""),
+                }))
+            except OSError:
+                pass
+            # Desktop-Benachrichtigung, falls vorhanden — Fehler egal
+            try:
+                import subprocess
+                subprocess.Popen(
+                    ["notify-send", "-u", "critical",
+                     f"DX-Spot: {s.get('dx_call','')}", line],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except Exception:
+                pass
+        time.sleep(INTERVAL)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        log_line(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} stop")
+        print("\ndx-watch beendet.")

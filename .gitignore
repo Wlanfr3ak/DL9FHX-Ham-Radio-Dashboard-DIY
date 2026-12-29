@@ -32,3 +32,7 @@ vendor/cty/qrz-cache.json
 
 # Abgeleitete Halter-Ort-Tabellen (personenbezogene Herkunft, Regel 9)
 vendor/cty/*-qth.json
+
+# Lokaler Klon von jks-prv/kiwiclient — kiwirecorder hing an den lokalen
+# KiwiSDRs still (kein Protokoll-Match); nur Reserve, nicht Teil des Projekts
+vendor/kiwiclient/

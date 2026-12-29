@@ -48,6 +48,36 @@
 
 ## Changelog
 
+### 0.9.5 — 2026-12-29
+- `dx-watch` neu: DX-Cluster-Spot-Monitor — pollt die DX-Summit-API
+  (`/api/v1/spots`, stdlib urllib, keine neuen Abhaengigkeiten) und
+  alarmiert bei neuen Spots eines Ziel-Rufzeichens per Terminal-Bell,
+  notify-send und `logs/dx-watch.log`. Aufruf `./dx-watch [CALL] [SEK]`.
+  Erster Einsatz: DK7LJ-Skedd Ueberwachung auf 40 m (Langweg).
+- GUI-Sektion „Betrieb: QRG + SDR-Monitor": manuelles QRG-Eingabefeld
+  (Ersatz fuer CAT) schreibt `{"kind":"qrg","freq_hz":…}`-Events ins
+  JSONL — Frequenzbezug der Aufnahme bleibt so fuer Analysen erhalten.
+  REC/STOP-Knopf fuer SDR-Monitor-Aufnahme: `pw-record` auf den
+  Lautsprecher-Sink (Browser-SDR-Audio) → `recordings/sdr-monitor-<ts>.wav`,
+  Start/Stop als `sdr_monitor_start/stop`-Events geloggt; beim
+  Schliessen der GUI wird die Aufnahme sauber beendet.
+  Auto-REC-Eingabefeld: `HH:MM` UTC eintragen + „armen" → Aufnahme
+  startet einmalig automatisch (Sked-Vorbereitung).
+- DX-Button in der Betrieb-Sektion: `dx-watch` schreibt Treffer in
+  `logs/dx-watch-state.json`; die GUI pollt die Datei im 1-s-Tick und
+  laesst den Button mit Rufzeichen/QRG blinken. Klick uebernimmt die
+  gespottete Frequenz ins QRG-Feld, loggt sie (`qrg`-Event) und
+  quittiert (`dx_spot_ack`-Event).
+- GUI-State-Persistenz `logs/gui-state.json`: QRG, Auto-REC-Uhrzeit und
+  gearter Zielzeitpunkt ueberleben cw-live-Neustarts.
+- `CWPipeline.log_event(kind, **data)` neu: Freitext-Events ins JSONL
+  + GUI-Queue (bisher schrieben nur Decoder-Threads direkt).
+- Bugfix ft8-Thread nach Suspend/Resume: `_ft8_loop` wartete ewig
+  (futex) auf Slot-Daten aus der Schlafphase — FT8-Dekodierung blieb
+  tot bis zum Neustart. Slots, die >Slot-Dauer in der Vergangenheit
+  liegen, werden jetzt uebersprungen (wake erkennt verspaetete Slots).
+- Betroffen: dx-watch (neu), cw_decoder/gui.py, cw_decoder/pipeline.py.
+
 ### 0.9.4 — 2026-12-29
 - Betriebswissen: erster VHF-Empfangsnachweis — ZL2WHO/B (144,271 MHz,
   Manawatu-Beacon Wharite) mit CW-Ident `DE ZL2WHO/B` mehrfach dekodiert;
