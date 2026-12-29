@@ -29,6 +29,14 @@ Nur aufnehmen, ohne Dekodierung:
 ./cw-record-only
 ```
 
+Watchdog (seit 0.9.2): startet abgestuerzte Dienste automatisch neu —
+ueberwacht cw-live und cw-web alle 30 s (Suspend/Resume, SIGBUS, Freezer),
+mit Restart-Storm-Schutz:
+
+```bash
+nohup ./cw-watchdog >> logs/watchdog.log 2>&1 &
+```
+
 Ohne Fenster:
 
 ```bash

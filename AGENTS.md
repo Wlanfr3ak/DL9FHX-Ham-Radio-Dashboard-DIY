@@ -48,6 +48,19 @@
 
 ## Changelog
 
+### 0.9.2 — 2026-12-29
+- `cw-watchdog` neu: Shell-Watchdog, der cw-live und cw-web alle 30 s prueft
+  und bei Absturz (Suspend/Resume, SIGBUS, Freezer) automatisch neu startet.
+  Restart-Storm-Schutz: 3 Schnellfehler (<60 s Laufzeit) -> 5 min Pause.
+  Log: logs/watchdog.log. Start: `nohup ./cw-watchdog >> logs/watchdog.log 2>&1 &`.
+- Datenschutz vor dem ersten GitHub-Push bereinigt: decoded/ + logs/ neu in
+  .gitignore (Pfade + dist_km erlaubten Standort-Triangulation), konkrete
+  km-Distanzen aus AGENTS.md/docs entfernt, /home/fabian-Buildpfade aus
+  bin/morse + morse_rs.so gepatcht, Regel 11 (AI-Markierung) neu.
+- Erster GitHub-Push: Wlanfr3ak/DL9FHX-Ham-Radio-Dashboard-DIY.
+- Betroffen: cw-watchdog (neu), .gitignore, AGENTS.md, README.md,
+  docs/bericht-2026-12-27.md, bin/morse, vendor/morse_rs/_native.abi3.so.
+
 ### 0.9.1 — 2026-12-29
 - Bugfix Webkarte in normalen Browsern: `fitCanvas()` lief bisher nur beim
   `resize`-Event — beim ersten Laden blieb der Canvas-Backing-Store auf dem

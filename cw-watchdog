@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# cw-watchdog — wacht ueber cw-live und cw-web und startet abgestuerzte
+# Dienste automatisch neu (Suspend/Resume, SIGBUS, Freezer usw.).
+#
+# Start:  nohup ./cw-watchdog >> logs/watchdog.log 2>&1 &
+# Stop:   kill <pid>   (die Dienste laufen dann unbeaufsichtigt weiter)
+#
+# Restart-Storm-Schutz: stirbt ein Dienst innerhalb von 60 s nach seinem
+# (Neu-)Start erneut, zaehlt das als Schnellfehler; ab 3 Schnellfehlern
+# wartet der Watchdog 5 min vor dem naechsten Versuch.
+set -uo pipefail
+cd "$(dirname "$0")"
+mkdir -p logs
+
+INTERVAL=${CW_WATCHDOG_INTERVAL:-30}
+LIVE_PAT='cw_decoder --gain'
+WEB_PAT='cw_decoder[.]web'
+
+log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }
+
+declare -A last_start=() fast_fail=()
+check_service() {
+  local name="$1" pattern="$2" launcher="$3" logfile="$4"
+  pgrep -f "$pattern" >/dev/null && { fast_fail[$name]=0; return; }
+  local now
+  now=$(date +%s)
+  if [[ -n "${last_start[$name]-}" && $(( now - last_start[$name] )) -lt 60 ]]; then
+    fast_fail[$name]=$(( ${fast_fail[$name]:-0} + 1 ))
+  fi
+  if (( ${fast_fail[$name]:-0} >= 3 )); then
+    log "$name: 3 Schnellfehler — pausiere 5 min"
+    fast_fail[$name]=0
+    sleep 300
+    return
+  fi
+  log "$name laeuft nicht — starte neu (./$launcher)"
+  nohup "./$launcher" >> "logs/$logfile" 2>&1 &
+  last_start[$name]=$now
+}
+
+log "watchdog gestartet (intervall ${INTERVAL}s)"
+trap 'log "watchdog beendet"; exit 0' TERM INT
+while :; do
+  check_service cw-live "$LIVE_PAT" cw-live gui-stderr.log
+  check_service cw-web  "$WEB_PAT"  cw-web  web-stderr.log
+  sleep "$INTERVAL"
+done
