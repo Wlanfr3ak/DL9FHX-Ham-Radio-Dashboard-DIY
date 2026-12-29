@@ -138,7 +138,7 @@ Ein kompletter 1200-Baud-AFSK/AX.25-Decoder (reine stdlib+numpy, `cw_decoder/apr
 
 Die GUI hat eine einklappbare Sektion **„Betrieb: QRG + SDR-Monitor"**:
 
-- **QRG-Feld** — solange kein CAT-Kabel am Standort ist, die aktuell am Funkgeraet eingestellte Frequenz in MHz eintragen (z.B. `7.074` oder `14.074`) und mit Enter/setzen uebernehmen. Das schreibt ein `{"kind":"qrg","freq_hz":…}`-Ereignis ins JSONL, damit spaetere Analysen wissen, welche QRG zum Audio gehoerte.
+- **QRG-Feld** — solange kein CAT-Kabel am Standort ist, die aktuell am Funkgeraet eingestellte Frequenz in MHz eintragen (z.B. `7.074` oder `14.074`) und mit Enter/setzen uebernehmen. Das schreibt ein `{"kind":"qrg","freq_hz":…}`-Ereignis ins JSONL, damit spaetere Analysen wissen, welche QRG zum Audio gehoerte. Ist `CW_KIWISDR_URL` in `.env` gesetzt (z.B. ein lokaler KiwiSDR), wird der Browser-SDR beim Setzen automatisch auf die QRG abgestimmt (seit 0.9.6; Mode lsb <10 MHz, sonst usb) — gilt auch bei DX-Button-Uebernahme.
 - **● REC / ■ STOP** — schneidet den Lautsprecher-Ausgang mit (PipeWire-Sink) nach `recordings/sdr-monitor-<ts>.wav`. Gedacht fuer Remote-SDR-Monitoring im Browser (KiwiSDR/OpenWebRX): beim Senden hoert man sich selbst ueber den fernen Empfaenger — Ersatz fuer den fehlenden MONI-Eingang des FT-897. Start/Stop werden als `sdr_monitor_start/stop`-Events geloggt; beim Schliessen der GUI endet die Aufnahme sauber.
 - **Auto-REC ab (UTC)** — Uhrzeit `HH:MM` eintragen und „armen": die Aufnahme startet dann einmalig automatisch (z.B. vor einem Sked). Liegt die Uhrzeit in der Vergangenheit, gilt der naechste Tag.
 

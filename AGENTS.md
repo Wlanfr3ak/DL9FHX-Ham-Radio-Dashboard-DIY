@@ -48,6 +48,14 @@
 
 ## Changelog
 
+### 0.9.6 — 2026-12-29
+- QRG-Setzen stimmt jetzt den Browser-SDR automatisch ab: steht
+  `CW_KIWISDR_URL` in `.env` (z.B. `http://sdr.zl2ja.org:8073`), oeffnet
+  `apply_qrg()` die SDR-URL mit `?f=<khz><mode>` — Mode lsb unter 10 MHz,
+  sonst usb. Gilt auch fuer die DX-Button-Uebernahme (Spot-Klick stimmt
+  KiwiSDR gleich mit ab). Ohne Env-Eintrag unveraendert inaktiv.
+- Betroffen: cw_decoder/gui.py, .env, README.md.
+
 ### 0.9.5 — 2026-12-29
 - `dx-watch` neu: DX-Cluster-Spot-Monitor — pollt die DX-Summit-API
   (`/api/v1/spots`, stdlib urllib, keine neuen Abhaengigkeiten) und

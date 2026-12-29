@@ -635,6 +635,24 @@ class LiveGui:
         self.qrg_status.set(f"{mhz:.4f} MHz — geloggt")
         self.pipeline.log_event("qrg", freq_hz=round(mhz * 1e6), source="manual")
         self._save_gui_state()
+        self._tune_kiwisdr(mhz)
+
+    def _tune_kiwisdr(self, mhz: float) -> None:
+        """Browser-SDR auf die neue QRG abstimmen — KiwiSDR/OpenWebRX nehmen
+        die Frequenz als URL-Parameter entgegen (Basis-URL via CW_KIWISDR_URL
+        in .env; ohne Eintrag passiert nichts). Mode: LSB unter 10 MHz."""
+        import os
+        import subprocess
+        base = os.environ.get("CW_KIWISDR_URL", "").strip().rstrip("/")
+        if not base:
+            return
+        mode = "lsb" if mhz < 10 else "usb"
+        url = f"{base}/?f={mhz * 1000:.2f}{mode}"
+        try:
+            subprocess.Popen(["xdg-open", url],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except FileNotFoundError:
+            pass
 
     def qrg_now_hint(self) -> None:
         """Hinweis, was gemeint ist — Feld bewusst leer lassen wenn unbekannt."""
