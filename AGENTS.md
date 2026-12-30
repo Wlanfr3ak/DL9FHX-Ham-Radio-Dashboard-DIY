@@ -48,6 +48,17 @@
 
 ## Changelog
 
+### 0.9.8 — 2026-12-30
+- `scripts/propagation_report.py` neu: Einseiten-Report aller
+  FT8-Empfaenge — pazifik-zentrierte Weltkarte mit Grosskreis-Boegen zu
+  allen Entities (SNR-farbcodiert), Top-Labels, Statistik-Box;
+  rendert PDF (analysis/, gitignoriert) bzw. PNG.
+- `docs/propagation-map.png`: aktuelle Empfangskarte (22.–29.12.,
+  113 Entities) als Repo-Bild; in README eingebettet als visueller
+  Nachweis der Stationsreichweite.
+- Betroffen: scripts/propagation_report.py (neu),
+  docs/propagation-map.png (neu), README.md.
+
 ### 0.9.7 — 2026-12-29
 - `docs/cw-tx-ausbau.md` neu: zwei dokumentierte Wege vom PC zum
   CW-Senden — Weg 1 Audio-CW ueber selbstgebautes Digirig-Datenkabel

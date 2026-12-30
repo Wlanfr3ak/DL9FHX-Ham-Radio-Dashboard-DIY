@@ -16,6 +16,10 @@ Kleine Linux-Pipeline für Nobara/Fedora mit PipeWire:
 
 Die Aufnahme hat Vorrang. Wenn der Decoder einmal überlastet oder fehlerhaft ist, läuft die Archivierung trotzdem weiter.
 
+![Empfangene Ausbreitung 22.–29.12.2026: 113 DXCC-Entities via FT8](docs/propagation-map.png)
+
+*Empfangene Ausbreitung einer Woche (22.–29.12.2026): 113 DXCC-Entities, ~11.700 FT8-Telegramme — erzeugt mit `scripts/propagation_report.py`.*
+
 ## Start
 
 ```bash
